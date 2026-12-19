@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gülfem İçin</title>
+  <style>
+    :root {
+      --bg-1: #1b1026;
+      --bg-2: #3b1c4a;
+      --bg-3: #6e2b52;
+      --card-bg: rgba(255, 255, 255, 0.1);
+      --card-border: rgba(255, 255, 255, 0.22);
+      --text-main: #fff7fb;
+      --text-soft: #f5d6e6;
+      --accent: #ff7eb6;
+      --accent-2: #ffd166;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      background-size: 240% 240%;
+      animation: bgShift 14s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Arka planda süzülen yumuşak ışık ve kalpler */
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.35;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      width: 260px;
+      height: 260px;
+      background: var(--accent);
+      top: 10%;
+      left: 8%;
+    }
+
+    .orb.two {
+      width: 320px;
+      height: 320px;
+      background: #9b5de5;
+      bottom: 8%;
+      right: 10%;
+      animation-delay: -4s;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, -24px) scale(1.12); }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 159, 201, 0.75);
+      font-size: var(--size, 18px);
+      animation: rise var(--dur, 8s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      left: var(--left, 50%);
+      filter: drop-shadow(0 0 8px rgba(255, 126, 182, 0.45));
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.9;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(var(--sway, 24px)) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    /* Ana kart */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: cardEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--accent-2);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ffffff, #ffc2dc, var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: pulseGlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 0px rgba(255, 126, 182, 0)); }
+      50% { filter: drop-shadow(0 0 14px rgba(255, 126, 182, 0.45)); }
+    }
+
+    .subtitle {
+      color: var(--text-soft);
+      font-size: 1rem;
+      line-height: 1.6;
+      min-height: 3.2em;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #241022;
+      background: linear-gradient(135deg, #ff9ebb, var(--accent-2));
+      box-shadow: 0 10px 24px rgba(255, 126, 182, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(255, 126, 182, 0.48);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .note-box {
+      margin-top: 22px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.55s ease, opacity 0.45s ease, padding 0.45s ease;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+    }
+
+    .note-box.open {
+      max-height: 220px;
+      opacity: 1;
+      padding: 16px 18px;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .note-box p {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      font-size: 0.82rem;
+      color: rgba(255, 247, 251, 0.65);
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+  </div>
+
+  <main class="card">
+    <span class="badge">Özel Bir Sayfa</span>
+    <h1>Gülfem</h1>
+    <p class="subtitle" id="typewriter"></p>
+
+    <button class="btn" id="openNoteBtn" type="button">Küçük Notu Aç</button>
+
+    <div class="note-box" id="noteBox">
+      <p id="customNote">
+        Bugün yüzünü biraz daha gülümsetmek için bu küçük sayfayı hazırladım. Umarım günün güzel ve keyifli geçer.
+      </p>
+    </div>
+
+    <div class="footer-note">Ekrana dokunarak yeni kalpler bırakabilirsin</div>
+  </main>
+
+  <script>
+    const phrases = [
+      "Bazı küçük detaylar günü daha güzel yapar.",
+      "Gülfem için sade ama özenli bir karşılama.",
+      "Hazırsan aşağıdaki butona tıklayabilirsin."
+    ];
+
+    const typewriterEl = document.getElementById("typewriter");
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function tickTypewriter() {
+      const current = phrases[phraseIndex];
+
+      if (!deleting) {
+        charIndex++;
+        typewriterEl.textContent = current.slice(0, charIndex);
+        if (charIndex === current.length) {
+          deleting = true;
+          setTimeout(tickTypewriter, 1800);
+          return;
+        }
+        setTimeout(tickTypewriter, 55);
+      } else {
+        charIndex--;
+        typewriterEl.textContent = current.slice(0, charIndex);
+        if (charIndex === 0) {
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          setTimeout(tickTypewriter, 350);
+          return;
+        }
+        setTimeout(tickTypewriter, 30);
+      }
+    }
+
+    tickTypewriter();
+
+    const floatingLayer = document.getElementById("floatingLayer");
+    const symbols = ["♥", "✦", "♡"];
+
+    function createFloatingItem(xPercent = null, duration = null) {
+      const el = document.createElement("span");
+      el.className = "heart";
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+      const left = xPercent !== null ? `${xPercent}%` : `${Math.random() * 100}%`;
+      const size = `${14 + Math.random() * 14}px`;
+      const dur = `${duration || (7 + Math.random() * 6)}s`;
+      const sway = `${(Math.random() - 0.5) * 70}px`;
+
+      el.style.setProperty("--left", left);
+      el.style.setProperty("--size", size);
+      el.style.setProperty("--dur", dur);
+      el.style.setProperty("--sway", sway);
+      el.style.setProperty("--delay", `${Math.random() * 2}s`);
+
+      floatingLayer.appendChild(el);
+
+      setTimeout(() => {
+        el.remove();
+      }, (parseFloat(dur) + 2.5) * 1000);
+    }
+
+    for (let i = 0; i < 14; i++) {
+      createFloatingItem();
+    }
+    setInterval(() => createFloatingItem(), 1100);
+
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      const xPercent = (e.clientX / window.innerWidth) * 100;
+      createFloatingItem(xPercent, 5.5);
+    });
+
+    const openNoteBtn = document.getElementById("openNoteBtn");
+    const noteBox = document.getElementById("noteBox");
+
+    openNoteBtn.addEventListener("click", () => {
+      const isOpen = noteBox.classList.toggle("open");
+      openNoteBtn.textContent = isOpen ? "Notu Kapat" : "Küçük Notu Aç";
+    });
+  </script>
+</body>
+</html>
